@@ -85,9 +85,9 @@ public class DrawableComponentFactory
      * @param imuPosition   {@link Vector3} that describes the position of the IMU.
      * @return  {@link FrameWithPoseDrawer} to draw the pose of IMUs.
      */
-    public FrameWithPoseDrawer createImuFrameDrawer( byte sensorId , UnitQuaternion imuOrientation , Vector3 imuPosition )
+    public ImuDrawer createImuFrameDrawer( byte sensorId , UnitQuaternion imuOrientation , Vector3 imuPosition )
     {
-        return new FrameWithPoseDrawer( pd , imuOrientation , imuPosition , 0.02f , idToColorMap.get( sensorId ) );
+        return new ImuDrawer( pd , imuOrientation , imuPosition , 0.02f , idToColorMap.get( sensorId ) );
     }
     
     
@@ -101,7 +101,7 @@ public class DrawableComponentFactory
      */
     public CameraDrawer createCameraFrameDrawer( byte sensorId , UnitQuaternion cameraOrientation , Vector3 cameraPosition )
     {
-        return new CameraDrawer( pd , cameraOrientation , cameraPosition , 0.02f , pd.color( 0 , 255 , 255 ) );
+        return new CameraDrawer( pd , cameraOrientation , cameraPosition , 0.02f , idToColorMap.get( sensorId ) );
     }
     
     
@@ -116,6 +116,12 @@ public class DrawableComponentFactory
     public DepthCameraDrawer createDepthCameraFrameDrawer( byte sensorId , UnitQuaternion cameraOrientation , Vector3 cameraPosition )
     {
         return new DepthCameraDrawer( pd , cameraOrientation , cameraPosition , 0.02f , pd.color( 0 , 255 , 255 ) );
+    }
+    
+    
+    public OpticalFlowSensorDrawer createOpticalFlowSensorDrawer( byte sensorId , UnitQuaternion sensorOrientation , Vector3 sensorPosition )
+    {
+    	return new OpticalFlowSensorDrawer( pd , sensorOrientation , sensorPosition , 0.02f , idToColorMap.get( sensorId ) );
     }
     
     
@@ -139,6 +145,10 @@ public class DrawableComponentFactory
         map.put( (byte)41 , pd.color( 255 , 255 , 0 ) );
         map.put( (byte)51 , pd.color( 255 , 0 , 255 ) );
         map.put( (byte)100 , pd.color( 0 , 255 , 255 ) );
+        map.put( (byte)81 , pd.color( 128 , 0 , 0 ) );
+        map.put( (byte)82 , pd.color( 0 , 128 , 0 ) );
+        map.put( (byte)83 , pd.color( 0 , 0 , 128 ) );
+        map.put( (byte)84 , pd.color( 128 , 128 , 0 ) );
         return map;
     }
     
