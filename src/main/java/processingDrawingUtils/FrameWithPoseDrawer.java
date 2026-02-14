@@ -20,7 +20,7 @@ public class FrameWithPoseDrawer
     implements CompositeDrawer
 {
     ////////////////////////////////////////////////////////////////
-    // PRIVATE VARIABLES
+    /// PRIVATE VARIABLES
     ////////////////////////////////////////////////////////////////
     
     /**
@@ -29,14 +29,14 @@ public class FrameWithPoseDrawer
     private Vector3 framePosition;
     
     /**
-     * {@link FrameWithOrientationDrawer} wrapped by this framewith
+     * {@link FrameWithOrientationDrawer} wrapped by this FrameWithPoseDrawer.
      */
     private FrameWithOrientationDrawer frameWithOrientationDrawer;
     
     
     
     ////////////////////////////////////////////////////////////////
-    // PUBLIC CONSTRUCTORS
+    /// PUBLIC CONSTRUCTORS
     ////////////////////////////////////////////////////////////////
     
     /**
@@ -48,16 +48,16 @@ public class FrameWithPoseDrawer
      * @param theSize   parameter controlling the size of the reference frame to be drawn.
      * @param theColor  color of the reference frame to be drawn.
      */
-    public FrameWithPoseDrawer( AbstractProcessingDrawer theProcessingDrawer , UnitQuaternion orientationOfFrame , Vector3 positionOfFrame , float theSize , int theColor )
+    public FrameWithPoseDrawer( AbstractProcessingDrawer processingDrawer , UnitQuaternion orientationOfFrame , Vector3 positionOfFrame , float size , int color )
     {
-        this.frameWithOrientationDrawer = new FrameWithOrientationDrawer( theProcessingDrawer , orientationOfFrame , theSize , theColor );
+        this.frameWithOrientationDrawer = new FrameWithOrientationDrawer( processingDrawer , orientationOfFrame , size , color );
         this.framePosition = positionOfFrame;
     }
     
     
     
     ////////////////////////////////////////////////////////////////
-    // PUBLIC METHODS
+    /// PUBLIC METHODS
     ////////////////////////////////////////////////////////////////
     
     /**

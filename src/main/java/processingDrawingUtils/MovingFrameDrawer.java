@@ -36,7 +36,7 @@ public class MovingFrameDrawer
     /**
      * {@link MovingFrame} to be drawn.
      */
-    private MovingFrame frame;
+    private MovingFrame movingFrame;
     
     /**
      * {@link PShape} that represents the frame to be drawn.
@@ -69,7 +69,7 @@ public class MovingFrameDrawer
      */
     public MovingFrameDrawer( AbstractProcessingDrawer processingDrawer , MovingFrame movingFrame , float theSize , int theColor )
     {
-        this.frame = movingFrame;
+        this.movingFrame = movingFrame;
         this.rfShape = processingDrawer.generateReferenceFramePShape( theSize , theColor );
         this.componentList = new ArrayList<DrawableComponent>();
         this.size = theSize;
@@ -110,24 +110,24 @@ public class MovingFrameDrawer
         // Push the current transformation matrix onto the matrix stack.
         pd.pushMatrix();
         // Translation from reference frame to this frame.
-        Vector3 posRRF = this.frame.positionFromReferenceFrame();
+        Vector3 posRRF = this.movingFrame.positionFromReferenceFrame();
         pd.translate( posRRF.x() , posRRF.y() , posRRF.z() );
         // Draw the velocity vector.
         pd.strokeWeight( this.size * STROKE_SCALE );
         pd.stroke( pd.color( 0 , 255 , 0 ) );
-        Vector3 velocity = this.frame.velocityFromReferenceFrame();
+        Vector3 velocity = this.movingFrame.velocityFromReferenceFrame();
         pd.line( 0.0 , 0.0 , 0.0 , velocity.x() , velocity.y() , velocity.z() );
         // Rotation from this frame to reference frame.
-        UnitQuaternion qRF = this.frame.orientationFromThisToReferenceFrame();
+        UnitQuaternion qRF = this.movingFrame.orientationFromThisToReferenceFrame();
         Vector3 axisRF = qRF.axis();
         pd.rotate( qRF.angle() , axisRF.x() , axisRF.y() , axisRF.z() );
         // Draw the angular velocity vector.
         pd.stroke( pd.color( 255 , 0 , 0 ) );
-        Vector3 angularVelocity = this.frame.angularVelocity();
+        Vector3 angularVelocity = this.movingFrame.angularVelocity();
         pd.line( 0.0 , 0.0 , 0.0 , angularVelocity.x() , angularVelocity.y() , angularVelocity.z() );
         // Draw the acceleration vector.
         pd.stroke( pd.color( 0 , 0 , 255 ) );
-        Vector3 acceleration = this.frame.acceleration();
+        Vector3 acceleration = this.movingFrame.acceleration();
         pd.line( 0.0 , 0.0 , 0.0 , acceleration.x() , acceleration.y() , acceleration.z() );
         // Draw this reference frame.
         pd.shape( this.rfShape );
